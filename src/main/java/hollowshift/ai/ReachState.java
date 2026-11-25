@@ -3,7 +3,7 @@ package hollowshift.ai;
 import hollowshift.entity.Creature;
 import hollowshift.entity.Player;
 
-/** Close enough to grab: stops striding and swings its hands at the player. */
+// Use tentacles to attack
 public final class ReachState extends CreatureState {
     private double sinceSeen;
 
@@ -12,8 +12,18 @@ public final class ReachState extends CreatureState {
     }
 
     @Override
+    public String name() {
+        return "reach";
+    }
+
+    @Override
     public void enter(Creature c) {
         c.halt();
+    }
+    
+    @Override
+    public boolean isChase() {
+        return true;
     }
 
     @Override
@@ -29,15 +39,5 @@ public final class ReachState extends CreatureState {
         c.lastKnownX = p.x;
         c.lastKnownY = p.y;
         if (!c.handsBusy()) c.lunge(p.x, p.y - 6);
-    }
-
-    @Override
-    public String name() {
-        return "reach";
-    }
-
-    @Override
-    public boolean isChase() {
-        return true;
     }
 }
