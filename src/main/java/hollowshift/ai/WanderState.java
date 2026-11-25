@@ -13,6 +13,11 @@ public final class WanderState extends CreatureState {
     }
 
     @Override
+    public String name() {
+        return "wander";
+    }
+
+    @Override
     public void update(Creature c, double dt) {
         if (pause > 0) {
             pause -= dt;
@@ -23,10 +28,5 @@ public final class WanderState extends CreatureState {
             c.halt();
             pause = c.world().rng.range(1.0, 3.5);
         }
-    }
-
-    @Override
-    public String name() {
-        return "wander";
     }
 }
