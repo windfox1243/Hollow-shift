@@ -3,10 +3,6 @@ package hollowshift.ai;
 import hollowshift.entity.Creature;
 import hollowshift.game.World;
 
-/**
- * HEARING: any noise within its radius makes the Tenant investigate;
- * close noises (inside half the radius) from the player trigger a chase.
- */
 public final class HearingSense implements Sense {
     @Override
     public void update(Creature self, World world, double dt) {
