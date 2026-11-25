@@ -7,10 +7,8 @@ import hollowshift.entity.Creature;
  * Switches to grabbing when close, gives up after losing track.
  */
 public final class ChaseState extends CreatureState {
-    /** Aggro budget mechanism: it keeps coming for a couple of seconds after losing target. */
-    private static final double LOSE_AFTER = 2.5;
-    /** Scent memory mechanism */
-    private static final double LOSE_AFTER_SCENT = 1.0;
+    private static final double LOSE_AFTER = 2.5; // Aggro budget
+    private static final double LOSE_AFTER_SCENT = 1.0; // Scent memory
     private double patience = LOSE_AFTER;
     private double sinceSeen;
 
@@ -19,7 +17,7 @@ public final class ChaseState extends CreatureState {
         patience = kind == Stimulus.Kind.SMELL ? LOSE_AFTER_SCENT : LOSE_AFTER;
     }
     
-    /** Called whenever a strong stimulus confirms where the player is. */
+    // Called whenever the player is detected 
     public void refresh() {
         refresh(Stimulus.Kind.SIGHT);
     }
