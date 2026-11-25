@@ -15,12 +15,9 @@ import java.util.List;
  * the loud jobs (fuse boxes, breakers, valves) leave time to get away.
  */
 public final class EchoState extends CreatureState {
-    private static final double FADE = 0.6;
-    /** Seconds spent inside the rock, unseen, between fading out and coming back. */
-    public static final double TRAVEL = 2.2;
-    /** How long before it emerges the rumble starts. */
-    private static final double WARNING = 1.0;
-    /** It never comes out of a doorway inside the screen around the player: 640x360, plus room for its tentacles. */
+    private static final double FADE = 0.6;     // Seconds inside a rock
+    public static final double TRAVEL = 2.2;    // How long the fx plays before it emerges
+    private static final double WARNING = 1.0;  // Adjusts where it comes out
     public static final double MIN_DX = 380, MIN_DY = 240;
     private final double nx, ny;
     private double t;
@@ -59,17 +56,12 @@ public final class EchoState extends CreatureState {
         }
     }
 
-    /**
-     * A doorway off the player's screen, the one nearest the noise: first
-     * among the noise's room and the rooms next to it, then two rooms out. If the player is close
-     * to every one of those doorways, the one farthest from them.
-     */
+    // Pathfinding algorithm
     private double[] findSpot(Creature c) {
         double[] spot = findSpot(c, 1);
         return spot != null ? spot : findSpot(c, 2);
     }
-
-    /** Null when no doorway within {@code rooms} rooms is far enough, unless {@code rooms} is the last ring tried. */
+    
     private double[] findSpot(Creature c, int rooms) {
         Player p = c.world().player;
         TileMap map = c.world().map;
@@ -107,7 +99,7 @@ public final class EchoState extends CreatureState {
         return new double[]{c.x, c.y}; // not a room grid: stay put
     }
 
-    /** True when a point lies outside the screen centred on the player. */
+    // Check if player is off screen
     public static boolean offScreen(Player p, double[] d) {
         return Math.abs(d[0] - p.x) >= MIN_DX || Math.abs(d[1] - p.y) >= MIN_DY;
     }
