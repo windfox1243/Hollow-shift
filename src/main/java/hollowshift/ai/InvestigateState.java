@@ -2,16 +2,16 @@ package hollowshift.ai;
 
 import hollowshift.entity.Creature;
 
-/** Strides to a point of interest, then shuffles around it for a while before giving up. */
+// Wander around the POI
 public final class InvestigateState extends CreatureState {
     private double tx, ty;
     private double linger = -1;
     private double lookTimer;
     private double lookX, lookY;
 
-    public InvestigateState(double x, double y) {
-        tx = x;
-        ty = y;
+    @Override
+    public String name() {
+        return "investigate";
     }
 
     public double targetX() {
@@ -22,7 +22,12 @@ public final class InvestigateState extends CreatureState {
         return ty;
     }
 
-    /** Re-targets without restarting the state. */
+    public InvestigateState(double x, double y) {
+        tx = x;
+        ty = y;
+    }
+
+    // Change target
     public void retarget(double x, double y) {
         tx = x;
         ty = y;
@@ -47,8 +52,4 @@ public final class InvestigateState extends CreatureState {
         if (linger <= 0) c.setState(new WanderState());
     }
 
-    @Override
-    public String name() {
-        return "investigate";
-    }
 }
