@@ -2,7 +2,7 @@ package hollowshift.ai;
 
 import hollowshift.entity.Creature;
 
-/** Reeling after being hit by a stone. */
+// Recover after being hit 
 public final class StunnedState extends CreatureState {
     private double t = 2.0;
 
