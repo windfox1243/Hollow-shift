@@ -7,7 +7,10 @@ import hollowshift.engine.Window;
 import hollowshift.engine.gfx.Text;
 import hollowshift.entity.Entity;
 import hollowshift.entity.Interactable;
+<<<<<<< HEAD
 import hollowshift.entity.Lever;
+=======
+>>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
 import hollowshift.entity.Pack;
 import hollowshift.entity.Player;
 import hollowshift.entity.Supply;
@@ -25,6 +28,10 @@ public final class Hud {
 
     public void render(Graphics2D g, World w) {
         Player p = w.player;
+<<<<<<< HEAD
+=======
+        int ox = w.camera.left(), oy = w.camera.top();
+>>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
 
         // objectives (top-left)
         int y = 14;
@@ -50,8 +57,12 @@ public final class Hud {
 
         // stamina under the player while it is not full
         if (p.stamina < 1) {
+<<<<<<< HEAD
             int sx = (int) Math.round(w.camera.screenX(p.x)) - 8;
             int sy = (int) Math.round(w.camera.screenY(p.y)) + 4;
+=======
+            int sx = (int) p.x - ox - 8, sy = (int) p.y - oy + 4;
+>>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
             bar(g, sx, sy, 16, 2, p.stamina, p.stamina < 0.35 ? new Color(230, 90, 70) : new Color(200, 200, 200));
         }
 
@@ -97,12 +108,17 @@ public final class Hud {
             boolean can = f.canInteract(p);
             String key = Input.keyName(w.input().binding(Action.INTERACT)[0]);
             String text = can ? "[" + key + "] " + f.prompt(p) : f.prompt(p);
+<<<<<<< HEAD
             int px = (int) Math.round(w.camera.screenX(e.x));
             int py = (int) Math.round(w.camera.screenY(e.y)) - 24;
+=======
+            int px = (int) e.x - ox, py = (int) e.y - oy - 24;
+>>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
             int tw = Text.width(g, text, 9);
             g.setColor(PANEL);
             g.fillRect(px - tw / 2 - 4, py - 10, tw + 8, 13);
             Text.draw(g, text, px, py, 9, can ? TEXT : DIM, Text.CENTER);
+<<<<<<< HEAD
             if (f instanceof Lever lv && lv.tension() > 0) {
                 double fill = lv.visualAngle();
                 boolean pastTipping = lv.tension() >= 0.78;
@@ -115,6 +131,9 @@ public final class Hud {
             } else if (f.holdTime() > 0 && p.holdProgress() > 0) {
                 bar(g, px - 15, py + 5, 30, 3, f.resistanceProgress(p.holdProgress()), new Color(120, 255, 140));
             }
+=======
+            if (f.holdTime() > 0 && p.holdProgress() > 0) bar(g, px - 15, py + 5, 30, 3, p.holdProgress(), new Color(120, 255, 140));
+>>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
         }
 
         // pinned by a wall nest: the struggle meter and how close the wall is to taking you
@@ -126,12 +145,15 @@ public final class Hud {
             Text.draw(g, Lang.t("hud.struggle", key), cx, cy, 16, blink ? Color.WHITE : new Color(255, 120, 110), Text.CENTER);
             bar(g, cx - 50, cy + 8, 100, 6, maw.struggleProgress(), new Color(120, 255, 140));
             bar(g, cx - 50, cy + 18, 100, 3, 1 - maw.swallowProgress(), new Color(200, 40, 50));
+<<<<<<< HEAD
         } else if (p.floorTrap() != null) {
             int cx = Window.WIDTH / 2, cy = Window.HEIGHT / 2 + 40;
             boolean blink = (int) (w.time * 8) % 2 == 0;
             String key = Input.keyName(w.input().binding(Action.INTERACT)[0]);
             Text.draw(g, Lang.t("hud.floorStruggle", key), cx, cy, 16, blink ? Color.WHITE : new Color(255, 160, 150), Text.CENTER);
             bar(g, cx - 50, cy + 8, 100, 6, p.floorTrap().struggleProgress(), new Color(120, 255, 140));
+=======
+>>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
         }
 
         // toast message

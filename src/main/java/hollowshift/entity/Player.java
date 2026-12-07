@@ -37,7 +37,10 @@ public final class Player extends Entity implements LightSource {
     private Carryable held;
     private final Pack pack = new Pack();
     private WallMaw trappedBy;
+<<<<<<< HEAD
     private FleshNode floorTrap;
+=======
+>>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
     private double secondWind;
     private boolean lanternOn = true;
     private boolean running;
@@ -53,7 +56,10 @@ public final class Player extends Entity implements LightSource {
     private boolean exhausted;
     private Interactable focus;
     private double holdProgress;
+<<<<<<< HEAD
     private double slamPoseTimer;
+=======
+>>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
 
     public Player(double x, double y) {
         super(x, y);
@@ -62,6 +68,7 @@ public final class Player extends Entity implements LightSource {
     }
 
     public void handleInput(Input in, double dt) {
+<<<<<<< HEAD
         if (slamPoseTimer > 0) slamPoseTimer = Math.max(0, slamPoseTimer - dt);
         if (frozen) {
             if (focus != null) focus.onHoldEnd(this);
@@ -74,6 +81,16 @@ public final class Player extends Entity implements LightSource {
         }
         if (world.panel() != null) {
             if (focus != null) focus.onHoldEnd(this);
+=======
+        if (frozen) {
+            moving = running = false;
+            vx = vy = 0;
+            // pinned by the wall: hammer Interact to tear free
+            if (trappedBy != null && in.pressed(Action.INTERACT)) trappedBy.struggle();
+            return;
+        }
+        if (world.panel() != null) {
+>>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
             // hands busy at a machine: standing still, getting the breath back
             moving = running = false;
             vx = vy = 0;
@@ -250,6 +267,7 @@ public final class Player extends Entity implements LightSource {
                 bestD = d;
             }
         }
+<<<<<<< HEAD
         if (best != focus) {
             if (focus != null) focus.onHoldEnd(this);
             holdProgress = 0;
@@ -257,6 +275,11 @@ public final class Player extends Entity implements LightSource {
         focus = best;
         if (focus == null || !focus.canInteract(this)) {
             if (focus != null) focus.onHoldEnd(this);
+=======
+        if (best != focus) holdProgress = 0;
+        focus = best;
+        if (focus == null || !focus.canInteract(this)) {
+>>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
             holdProgress = 0;
             return;
         }
@@ -266,17 +289,26 @@ public final class Player extends Entity implements LightSource {
                 focus = null;
             }
         } else if (in.held(Action.INTERACT)) {
+<<<<<<< HEAD
             if (holdProgress == 0) holdProgress = focus.initialHoldProgress();
             holdProgress += dt / focus.holdTime();
             focus.onHold(this, Math.min(1, holdProgress), dt);
             if (holdProgress >= 1) {
                 holdProgress = 0;
                 focus.onHoldEnd(this);
+=======
+            holdProgress += dt / focus.holdTime();
+            if (holdProgress >= 1) {
+                holdProgress = 0;
+>>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
                 focus.interact(this);
                 focus = null;
             }
         } else {
+<<<<<<< HEAD
             focus.onHoldEnd(this);
+=======
+>>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
             holdProgress = 0;
         }
     }
@@ -323,6 +355,7 @@ public final class Player extends Entity implements LightSource {
         return trappedBy;
     }
 
+<<<<<<< HEAD
     void setFloorTrap(FleshNode node) {
         floorTrap = node;
     }
@@ -331,6 +364,8 @@ public final class Player extends Entity implements LightSource {
         return floorTrap;
     }
 
+=======
+>>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
     /** Seconds of a meal's second wind left. */
     public double secondWind() {
         return secondWind;
@@ -355,6 +390,7 @@ public final class Player extends Entity implements LightSource {
         return focus;
     }
 
+<<<<<<< HEAD
     public Lever pullingLever() {
         return focus instanceof Lever lv && lv.isPulling() ? lv : null;
     }
@@ -363,6 +399,8 @@ public final class Player extends Entity implements LightSource {
         slamPoseTimer = 0.22;
     }
 
+=======
+>>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
     public double holdProgress() {
         return holdProgress;
     }
@@ -430,6 +468,7 @@ public final class Player extends Entity implements LightSource {
         double tilt = moving ? Math.sin(phase) * (running ? 0.12 : 0.07) : 0;
         double hop = moving ? Math.abs(Math.sin(phase)) * (running ? 2 : 1.2) : 0;
         double breathe = moving ? 0 : Math.sin(idleTime * 3) * 0.04;
+<<<<<<< HEAD
         double scaleX = (facingX < 0 ? -1 : 1) * (1 - breathe);
         double scaleY = 1 + breathe;
 
@@ -454,6 +493,12 @@ public final class Player extends Entity implements LightSource {
         g.translate(sx, sy + 2 - hop);
         g.rotate(tilt);
         g.scale(scaleX, scaleY);
+=======
+        AffineTransform old = g.getTransform();
+        g.translate(sx, sy + 2 - hop);
+        g.rotate(tilt);
+        g.scale((facingX < 0 ? -1 : 1) * (1 - breathe), 1 + breathe);
+>>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
         g.drawImage(img, -w / 2, -h, null);
         g.setTransform(old);
         if (held != null) {

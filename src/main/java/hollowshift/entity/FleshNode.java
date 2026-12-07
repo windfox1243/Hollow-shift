@@ -13,6 +13,7 @@ import java.awt.Graphics2D;
 public final class FleshNode extends Entity {
     private static final double TRIGGER = 9;
     private static final double REST = 12;
+<<<<<<< HEAD
     private static final double PER_PRESS = 0.14;
     private static final double SLIP = 0.12;
     private double rest;
@@ -20,6 +21,11 @@ public final class FleshNode extends Entity {
     private double flinch;
     private Player held;
     private double struggle;
+=======
+    private double rest;
+    private double t;
+    private double flinch;
+>>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
 
     public FleshNode(double x, double y) {
         super(x, y);
@@ -30,6 +36,7 @@ public final class FleshNode extends Entity {
     public void update(double dt) {
         t += dt;
         flinch = Math.max(0, flinch - dt * 2);
+<<<<<<< HEAD
         Player p = world.player;
         if (held != null) {
             struggle = Math.max(0, struggle - SLIP * dt);
@@ -40,10 +47,13 @@ public final class FleshNode extends Entity {
             if (struggle <= 0) struggle = 0;
             return;
         }
+=======
+>>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
         if (rest > 0) {
             rest -= dt;
             return;
         }
+<<<<<<< HEAD
         if (p.distanceTo(x, y) < TRIGGER) {
             rest = REST;
             flinch = 1;
@@ -81,6 +91,19 @@ public final class FleshNode extends Entity {
         return struggle;
     }
 
+=======
+        Player p = world.player;
+        if (p.distanceTo(x, y) < TRIGGER) {
+            rest = REST;
+            flinch = 1;
+            world.audio.play("grab", Bus.SFX, 0.9, 0.5);
+            world.audio.playAt("creature_step_heavy", x, y, 400, 0.7, 1.4);
+            for (Creature c : world.creatures()) c.alarm(p.x, p.y);
+            world.toast(Lang.t("toast.nodeTouched"));
+        }
+    }
+
+>>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
     @Override
     public double sortY() {
         return y - 6; // lies flat, drawn under anyone standing on it

@@ -14,6 +14,7 @@ public interface Interactable {
         return 0;
     }
 
+<<<<<<< HEAD
     /** Initial hold progress when starting to hold (allows resuming partially pulled mechanisms). */
     default double initialHoldProgress() {
         return 0;
@@ -32,6 +33,8 @@ public interface Interactable {
     default void onHoldEnd(Player p) {
     }
 
+=======
+>>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
     default double interactRange() {
         return 18;
     }

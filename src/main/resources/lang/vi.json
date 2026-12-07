@@ -184,9 +184,12 @@
   "toast.trapped": "Vách đá tóm được bạn! Bấm [{0}] liên tục!",
   "toast.tornFree": "Giật ra được rồi. Chạy đi!",
   "toast.nodeTouched": "Cục thịt co giật dưới chân. Nó biết bạn ở đây rồi.",
+<<<<<<< HEAD
   "toast.nodeTrapped": "Cục thịt dưới đất trói chân bạn! Bấm [{0}] liên tục!",
   "toast.nodeEscaped": "Bạn thoát khỏi cục thịt dưới đất! Chạy đi!",
   "hud.floorStruggle": "[{0}] GIẬT CHÂN RA!",
+=======
+>>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
   "hud.struggle": "[{0}] GIẬT RA!",
   "prompt.valve": "Xả van",
   "item.key": "chìa khóa cửa thang",

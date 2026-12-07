@@ -1,6 +1,10 @@
 package hollowshift.engine;
 
+<<<<<<< HEAD
 /** World-space camera centred on (x, y) with smoothing, zoom, rumble and directional shake. */
+=======
+/** World-space camera centred on (x, y) with smoothing and distance-attenuated shake. */
+>>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
 public final class Camera {
     public double x;
     public double y;
@@ -8,6 +12,7 @@ public final class Camera {
     private double shakeTime;
     private double offX;
     private double offY;
+<<<<<<< HEAD
     private double rumbleMagnitude;
     private double rumbleTime;
     private double rumblePhase;
@@ -22,6 +27,8 @@ public final class Camera {
     private double kickOffY;
     private double zoom = 1.0;
     private double targetZoom = 1.0;
+=======
+>>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
     private final Rng rng = new Rng(7);
 
     // the followed point; the view is anchored to it at whole pixels (see left())
@@ -39,6 +46,7 @@ public final class Camera {
         y = MathUtil.damp(y, ty, 0.004, dt);
     }
 
+<<<<<<< HEAD
     public void setTargetZoom(double z) {
         targetZoom = MathUtil.clamp(z, 1.0, 1.35);
     }
@@ -47,6 +55,8 @@ public final class Camera {
         return zoom;
     }
 
+=======
+>>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
     /** Shake whose strength falls off with distance from the camera centre. */
     public void shakeFrom(double sx, double sy, double magnitude, double duration) {
         double d = Math.max(1, MathUtil.dist(x, y, sx, sy));
@@ -56,6 +66,7 @@ public final class Camera {
         shakeTime = Math.max(shakeTime, duration);
     }
 
+<<<<<<< HEAD
     /** Continuous low-frequency rumble while straining against heavy machinery. */
     public void rumble(double magnitude, double duration) {
         rumbleMagnitude = Math.max(rumbleMagnitude, magnitude);
@@ -73,6 +84,8 @@ public final class Camera {
         kickTime = 0;
     }
 
+=======
+>>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
     public void update(double dt) {
         if (shakeTime > 0) {
             shakeTime -= dt;
@@ -83,6 +96,7 @@ public final class Camera {
             offX = offY = 0;
             shakeMagnitude = 0;
         }
+<<<<<<< HEAD
         if (rumbleTime > 0) {
             rumbleTime -= dt;
             rumblePhase += dt * 44;
@@ -105,6 +119,8 @@ public final class Camera {
         }
         double zRate = targetZoom > zoom ? 0.04 : 0.008;
         zoom = MathUtil.damp(zoom, targetZoom, zRate, dt);
+=======
+>>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
     }
 
     /**
@@ -113,6 +129,7 @@ public final class Camera {
      * keeps a fixed screen position frame to frame instead of jittering by a pixel.
      */
     public int left() {
+<<<<<<< HEAD
         return (int) Math.round(targetX) + (int) Math.round(x - targetX + offX + rumbleX + kickOffX) - Window.WIDTH / 2;
     }
 
@@ -126,6 +143,13 @@ public final class Camera {
 
     public double screenY(double wy) {
         return Window.HEIGHT / 2.0 + (wy - top() - Window.HEIGHT / 2.0) * zoom;
+=======
+        return (int) Math.round(targetX) + (int) Math.round(x - targetX + offX) - Window.WIDTH / 2;
+    }
+
+    public int top() {
+        return (int) Math.round(targetY) + (int) Math.round(y - targetY + offY) - Window.HEIGHT / 2;
+>>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
     }
 
     public boolean visible(double wx, double wy, double margin) {

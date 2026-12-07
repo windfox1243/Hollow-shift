@@ -184,9 +184,12 @@
   "toast.trapped": "The wall has you! Hammer [{0}]!",
   "toast.tornFree": "You tear free. Run!",
   "toast.nodeTouched": "The flesh twitches underfoot. It knows where you are.",
+<<<<<<< HEAD
   "toast.nodeTrapped": "The flesh has your feet! Hammer [{0}]!",
   "toast.nodeEscaped": "You tear free from the floor! Run!",
   "hud.floorStruggle": "[{0}] PULL FREE!",
+=======
+>>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
   "hud.struggle": "[{0}] TEAR FREE!",
   "prompt.valve": "Bleed valve",
   "item.key": "lift gate key",
