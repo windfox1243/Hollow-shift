@@ -8,11 +8,11 @@ import java.awt.Color;
 
 /**
  * COLD: away from a fire the player chills. In the dark (lantern off or dead) it takes
- * about 25 seconds to freeze; keeping the lantern on stretches that to 120 seconds.
+ * about 50 seconds to freeze; keeping the lantern on stretches that to 120 seconds.
  * Heaters, lamps and flares warm you back up. Cold slows you down and tires you out.
  */
 public final class ColdEffect implements StatusEffect {
-    public static final double FREEZE_SECONDS_DARK = 25;
+    public static final double FREEZE_SECONDS_DARK = 50;
     public static final double FREEZE_SECONDS_LIT = 120;
     public static final double MAX_WARM_RECOVERY_PER_SECOND = 0.2;
 

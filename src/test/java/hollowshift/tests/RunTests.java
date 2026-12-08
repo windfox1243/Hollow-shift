@@ -923,10 +923,14 @@ public final class RunTests {
         dark.player.forceLanternOff();
         tick(lit, 60 * 20);
         tick(dark, 60 * 20);
-        check(dark.player.cold > lit.player.cold * 3, "dark " + dark.player.cold + " vs lit " + lit.player.cold);
-        check(dark.player.cold >= 0.75, "lantern-off cold should rise much faster");
+        check(dark.player.cold > lit.player.cold * 2, "dark " + dark.player.cold + " vs lit " + lit.player.cold);
+        check(dark.player.cold >= 0.35, "lantern-off cold should rise much faster");
         check(lit.player.cold < 0.25, "lantern-on cold should rise much slower");
         check(dark.death() == null, "20 s in the dark should not kill yet");
+        tick(dark, 60 * 29);
+        check(dark.death() == null, "49 s in the dark should not kill yet");
+        tick(dark, 60 * 2);
+        check(dark.death() == DeathCause.COLD, "should freeze after about 50 s in the dark");
     }
 
     private static void coldWarmthRate() {
