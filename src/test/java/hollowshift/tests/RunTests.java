@@ -70,10 +70,7 @@ public final class RunTests {
         test("a note picked up is kept in the journal", RunTests::notesKept);
         test("replaying an early shift, the journal hides notes from later shifts", RunTests::journalNoSpoilers);
         test("the lantern drains in every shift, faster under BATTERY", RunTests::lanternDrains);
-<<<<<<< HEAD
         test("finale lever: hold resistance, zoom, hitstop, alarm lighting and knockback", RunTests::finaleLeverMechanics);
-=======
->>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
         test("every shift runs 90 simulated seconds with a random bot", RunTests::simulation);
         System.out.printf("%n%d passed, %d failed%n", passed, failed);
         System.exit(failed == 0 ? 0 : 1);
