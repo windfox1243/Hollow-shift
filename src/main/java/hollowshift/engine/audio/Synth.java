@@ -24,11 +24,8 @@ public final class Synth {
             case "fuse_insert" -> zap();
             case "power_on" -> sweep(0.9, 110, 440, 0.35);
             case "surge" -> siren();
-<<<<<<< HEAD
             case "lever_creak" -> leverCreak();
             case "lever_slam" -> leverSlam();
-=======
->>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
             case "eat" -> crunch();
             case "flare" -> hiss(1.2);
             case "lantern" -> click(0.04, 1200);
@@ -157,7 +154,6 @@ public final class Synth {
         return lowpass(s, 2500);
     }
 
-<<<<<<< HEAD
     private float[] leverCreak() {
         float[] s = buf(0.24);
         double phase = 0;
@@ -176,9 +172,6 @@ public final class Synth {
         float[] arc = zap();
         return mix(clank, gain(arc, 0.85));
     }
-
-=======
->>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
     private float[] sweep(double len, double f0, double f1, double amp) {
         float[] s = buf(len);
         double phase = 0;

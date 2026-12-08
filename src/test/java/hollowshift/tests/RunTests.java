@@ -629,7 +629,6 @@ public final class RunTests {
     }
 
     private static void fleshNode() {
-<<<<<<< HEAD
         Services sv = services();
         World w = room(sv, 300, Rule.CONSUME);
         Creature c = w.creatures().get(0);
@@ -644,15 +643,6 @@ public final class RunTests {
             for (int j = 0; j < 12 && w.player.floorTrap() != null; j++) tick(w, 1);
         }
         check(w.player.floorTrap() == null && !w.player.isFrozen(), "hammering E should tear free from floor flesh");
-=======
-        World w = room(services(), 300, Rule.CONSUME);
-        Creature c = w.creatures().get(0);
-        tick(w, 5);
-        check(!c.isChasing(), "setup: it should not know where the player is");
-        w.add(new FleshNode(w.player.x, w.player.y + 2));
-        tick(w, 3);
-        check(c.isChasing(), "stepping on its flesh should send it after the player");
->>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
     }
 
     private static void liftJobs() {
@@ -932,7 +922,6 @@ public final class RunTests {
         check(dark.death() == null, "20 s in the dark should not kill yet");
     }
 
-<<<<<<< HEAD
     private static void finaleLeverMechanics() {
         Services sv = services();
         TileMap map = new TileMap(30, 14);
@@ -989,9 +978,6 @@ public final class RunTests {
         tick(w, 20);
         check(c.x > startCreatureX + 10, "shockwave should knock creature back: " + (c.x - startCreatureX));
     }
-
-=======
->>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
     // ---- full shifts with a random bot --------------------------------------------------------------
 
     private static void simulation() {

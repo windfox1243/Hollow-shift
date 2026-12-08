@@ -1,6 +1,5 @@
 package hollowshift.entity;
 
-<<<<<<< HEAD
 import hollowshift.ai.Noise;
 import hollowshift.engine.Lang;
 
@@ -24,14 +23,6 @@ public final class Lever extends Fixture implements Interactable, LightSource {
     private double impactGlow;
     private double rustTimer;
     private double creakTimer;
-=======
-import hollowshift.engine.Lang;
-import hollowshift.ai.Noise;
-
-/** Final-shift breaker lever: hold to pull. Very loud. */
-public final class Lever extends Fixture implements Interactable {
-    private boolean pulled;
->>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
 
     public Lever(double x, double y) {
         super(x, y);
@@ -41,7 +32,6 @@ public final class Lever extends Fixture implements Interactable {
         return pulled;
     }
 
-<<<<<<< HEAD
     public boolean isPulling() {
         return pulling && !pulled;
     }
@@ -53,9 +43,6 @@ public final class Lever extends Fixture implements Interactable {
     public double visualAngle() {
         return visualAngle;
     }
-
-=======
->>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
     @Override
     protected String sprite() {
         return pulled ? "lever_1" : "lever_0";
@@ -73,7 +60,6 @@ public final class Lever extends Fixture implements Interactable {
 
     @Override
     public double holdTime() {
-<<<<<<< HEAD
         return HOLD_TIME;
     }
 
@@ -144,14 +130,10 @@ public final class Lever extends Fixture implements Interactable {
             visualAngle = resistanceProgress(tension);
         }
         if (impactGlow > 0) impactGlow = Math.max(0, impactGlow - dt * 1.9);
-=======
-        return 2.0;
->>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
     }
 
     @Override
     public void interact(Player p) {
-<<<<<<< HEAD
         if (pulled) return;
         pulled = true;
         pulling = false;
@@ -245,13 +227,5 @@ public final class Lever extends Fixture implements Interactable {
     public Color lightTint() {
         if (impactGlow > 0) return new Color(180, 235, 255, 95);
         return pulled ? new Color(100, 255, 130, 50) : new Color(255, 55, 45, 45);
-=======
-        pulled = true;
-        world.audio.playAt("surge", x, y, 2000, 0.8, 1);
-        world.audio.playAt("power_on", x, y, 800, 1, 0.8);
-        world.camera.shakeFrom(x, y, 40, 0.5);
-        world.emitNoise(Noise.machine(x, y, 520));
-        world.objectives().onLeverPulled();
->>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
     }
 }

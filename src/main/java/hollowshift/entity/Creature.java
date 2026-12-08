@@ -65,12 +65,8 @@ public final class Creature extends Entity implements LightSource {
     private double pullT;
     private double pullFromX, pullFromY;
 
-<<<<<<< HEAD
     // shockwave knockback
     private double knockVX, knockVY, knockTimer;
-
-=======
->>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
     /** Seconds before it arrives; until then it is not in the level at all. */
     private double dormant;
     public double lastKnownX, lastKnownY;
@@ -186,7 +182,6 @@ public final class Creature extends Entity implements LightSource {
         world.camera.shakeFrom(x, y, 30, 0.3);
     }
 
-<<<<<<< HEAD
     /** Shockwave push-back and brief stagger from heavy machinery impact. */
     public void knockback(double fromX, double fromY, double distance, double staggerSeconds) {
         if (isDormant()) return;
@@ -202,9 +197,6 @@ public final class Creature extends Entity implements LightSource {
         releaseGrab();
         setState(new StunnedState(staggerSeconds));
     }
-
-=======
->>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
     public void echoTo(double nx, double ny) {
         halt();
         setState(new EchoState(nx, ny));
@@ -379,15 +371,12 @@ public final class Creature extends Entity implements LightSource {
             return;
         }
         pulse += dt * (isChasing() ? 9 : 4);
-<<<<<<< HEAD
         if (knockTimer > 0) {
             double step = Math.min(dt, knockTimer);
             x += knockVX * step;
             y += knockVY * step;
             knockTimer -= step;
         }
-=======
->>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
         Player p = world.player;
         if (grabbing) {
             pull(p, dt);

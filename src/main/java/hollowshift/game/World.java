@@ -7,10 +7,7 @@ import hollowshift.engine.Lang;
 import hollowshift.engine.Input;
 import hollowshift.engine.MathUtil;
 import hollowshift.engine.Rng;
-<<<<<<< HEAD
 import hollowshift.engine.Window;
-=======
->>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
 import hollowshift.engine.audio.Audio;
 import hollowshift.engine.audio.Bus;
 import hollowshift.engine.audio.Voice;
@@ -22,13 +19,9 @@ import hollowshift.story.SaveData;
 import hollowshift.story.ShiftDef;
 import hollowshift.world.TileMap;
 
-<<<<<<< HEAD
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.geom.AffineTransform;
-=======
-import java.awt.Graphics2D;
->>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -46,10 +39,7 @@ public final class World {
     public final Art art;
     public final Camera camera = new Camera();
     public final NoiseBus noises = new NoiseBus();
-<<<<<<< HEAD
     public final Effects effectsVfx = new Effects();
-=======
->>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
     public Player player;
     public double time;
 
@@ -80,14 +70,11 @@ public final class World {
     private static final double FEAR_RANGE = 240;
     private double fear;
     private double heartPulse;
-<<<<<<< HEAD
     private double hitstop;
     private int alarmLevel;
     private static final double BREAKER_SHOCKWAVE_RADIUS = 135;
     private static final double BREAKER_KNOCKBACK = 20;
     private static final double BREAKER_STAGGER = 0.75;
-=======
->>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
 
     public World(Services services, ShiftDef shift, TileMap map, Objectives objectives, long seed) {
         this.services = services;
@@ -293,7 +280,6 @@ public final class World {
         if (chase != null) chase.stop();
     }
 
-<<<<<<< HEAD
     public void triggerHitstop(double seconds) {
         hitstop = Math.max(hitstop, seconds);
     }
@@ -339,9 +325,6 @@ public final class World {
             effectsVfx.updateFlash(dt);
             return;
         }
-=======
-    public void update(double dt) {
->>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
         time += dt;
         flushPending();
         if (death == null) {
@@ -358,16 +341,12 @@ public final class World {
         for (Entity e : entities) if (!e.isRemoved() && e != player) e.update(dt);
         if (entities.removeIf(Entity::isRemoved)) lights.removeIf(l -> ((Entity) l).isRemoved());
         objectives.update(dt);
-<<<<<<< HEAD
         effectsVfx.update(dt);
-=======
->>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
 
         noises.clear();
         noises.decay(dt);
         toastTimer -= dt;
 
-<<<<<<< HEAD
         Lever pulling = death == null ? player.pullingLever() : null;
         if (pulling != null) {
             camera.follow((player.x + pulling.x) * 0.5, (player.y + pulling.y) * 0.5 - 8, dt);
@@ -376,9 +355,6 @@ public final class World {
             camera.follow(player.x, player.y - 8, dt);
             camera.setTargetZoom(1.0);
         }
-=======
-        camera.follow(player.x, player.y - 8, dt);
->>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
         camera.update(dt);
         audio.setListener(player.x, player.y);
         updateMood(dt);
@@ -448,7 +424,6 @@ public final class World {
 
     public void render(Graphics2D g) {
         int ox = camera.left(), oy = camera.top();
-<<<<<<< HEAD
         double zoom = camera.zoom();
         AffineTransform oldTransform = g.getTransform();
         if (zoom > 1.0005) {
@@ -456,15 +431,11 @@ public final class World {
             g.scale(zoom, zoom);
             g.translate(-Window.WIDTH / 2.0, -Window.HEIGHT / 2.0);
         }
-
-=======
->>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
         map.render(g, camera, art);
         drawOrder.clear();
         for (Entity e : entities) if (camera.visible(e.x, e.y, 64)) drawOrder.add(e);
         drawOrder.sort(Comparator.comparingDouble(Entity::sortY));
         for (Entity e : drawOrder) e.render(g, ox, oy);
-<<<<<<< HEAD
         effectsVfx.renderWorld(g, ox, oy);
 
         // outside the lights it is pitch black; alarm mode keeps darkness near 1.0 with a faint pulsing red cast
@@ -475,11 +446,6 @@ public final class World {
             darkness = alarmLevel >= 2 ? 0.965 - 0.025 * alarmPulse : 0.98 - 0.015 * alarmPulse;
         }
         lighting.begin(darkness);
-=======
-
-        // as in the original: outside the lights it is completely black
-        lighting.begin(1.0);
->>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
         // the player's own faint halo (never counts toward being seen)
         lighting.light(player.x - ox, player.y - 8 - oy, PERSONAL_GLOW, 0.5, null);
         for (LightSource l : lights) {
@@ -489,7 +455,6 @@ public final class World {
             }
         }
         lighting.end(g);
-<<<<<<< HEAD
         if (alarmLevel > 0) {
             int tintAlpha = (int) ((alarmLevel >= 2 ? 6 : 3) + 12 * alarmPulse);
             g.setColor(new Color(70, 4, 4, tintAlpha));
@@ -502,10 +467,5 @@ public final class World {
 
         g.setTransform(oldTransform);
         effectsVfx.renderScreenFlash(g);
-=======
-        for (Creature c : creatures) c.renderEyes(g, ox, oy);
-        // signal lamps on unfinished machines show through the dark too
-        for (Entity e : drawOrder) if (e instanceof Beacon b) b.renderSignal(g, ox, oy);
->>>>>>> fe42283ca596ea817078a1799b533fc561c977d0
     }
 }
