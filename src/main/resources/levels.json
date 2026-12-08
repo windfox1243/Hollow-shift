@@ -21,12 +21,12 @@
     {
       "cellsW": 4, "cellsH": 4, "rooms": 10, "fuses": 4, "jobs": 2,
       "creatureSpeed": 1.0,
-      "rules": ["SIGHT", "BATTERY"]
+      "rules": ["SIGHT", "BATTERY", "COLD"]
     },
     {
       "cellsW": 5, "cellsH": 4, "rooms": 13, "fuses": 4, "jobs": 3,
       "creatureSpeed": 1.0,
-      "rules": ["SMELL", "ECHO", "COLD"]
+      "rules": ["SMELL", "ECHO"]
     },
     {
       "cellsW": 5, "cellsH": 5, "rooms": 15, "fuses": 4,

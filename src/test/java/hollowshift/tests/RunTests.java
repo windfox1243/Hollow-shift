@@ -45,6 +45,7 @@ public final class RunTests {
         test("HEARING: running nearby is heard, walking far is not", RunTests::hearingRule);
         test("touching the Tenant kills the player", RunTests::touchKills);
         test("COLD rule freezes a player in the dark", RunTests::coldRule);
+        test("COLD: brighter warm spots restore cold faster", RunTests::coldWarmthRate);
         test("the Tenant strides straight through a solid wall", RunTests::throughWalls);
         test("up close the Tenant grabs with its hands", RunTests::grab);
         test("SMELL: a player who runs can shake off the Tenant", RunTests::outrunSmell);
@@ -67,6 +68,7 @@ public final class RunTests {
         test("props: heavy ones block their tile but never a path, clutter lies flat", RunTests::props);
         test("every room has its own sign; scrawls match the room and never repeat", RunTests::writing);
         test("COLD: the dark freezes faster than lantern light", RunTests::coldDark);
+        test("LIGHT: brightness rises near sources and reaches maximum", RunTests::lightRamp);
         test("a note picked up is kept in the journal", RunTests::notesKept);
         test("replaying an early shift, the journal hides notes from later shifts", RunTests::journalNoSpoilers);
         test("the lantern drains in every shift, faster under BATTERY", RunTests::lanternDrains);
@@ -213,7 +215,8 @@ public final class RunTests {
                 check(list.size() <= RuleDeck.ruleCount(shift), "too many rules");
                 check(list.stream().filter(r -> r.subject == Rule.Subject.YOU).count() <= 2, "too many survival rules");
                 if (shift < 3) check(!rs.has(Rule.ECHO), "ECHO too early");
-                if (shift < 4) check(!rs.has(Rule.HASTE) && !rs.has(Rule.COLD), "HASTE/COLD too early");
+                if (shift < 3) check(!rs.has(Rule.COLD), "COLD too early");
+                if (shift < 4) check(!rs.has(Rule.HASTE), "HASTE too early");
             }
         }
     }
@@ -223,6 +226,8 @@ public final class RunTests {
         check(c.shifts().size() == 5, "expected 5 story shifts");
         check(c.shifts().get(c.shifts().size() - 1).finale(), "last shift should be the finale");
         check(!c.tips().isEmpty() && !c.ending().isEmpty(), "tips/ending missing");
+        check(!c.shift(2).rules().has(Rule.COLD), "shift 2 should not freeze the player");
+        check(c.shift(3).rules().has(Rule.COLD), "shift 3 should enable freezing");
         ShiftDef a = c.endless(4, 99), b = c.endless(4, 99);
         check(a.rules().ordered().equals(b.rules().ordered()), "endless rules not deterministic");
         ShiftDef last = c.shifts().get(c.shifts().size() - 1);
@@ -918,8 +923,53 @@ public final class RunTests {
         dark.player.forceLanternOff();
         tick(lit, 60 * 20);
         tick(dark, 60 * 20);
-        check(dark.player.cold > lit.player.cold * 1.5, "dark " + dark.player.cold + " vs lit " + lit.player.cold);
+        check(dark.player.cold > lit.player.cold * 3, "dark " + dark.player.cold + " vs lit " + lit.player.cold);
+        check(dark.player.cold >= 0.75, "lantern-off cold should rise much faster");
+        check(lit.player.cold < 0.25, "lantern-on cold should rise much slower");
         check(dark.death() == null, "20 s in the dark should not kill yet");
+    }
+
+    private static void coldWarmthRate() {
+        World w = room(services(), 600, Rule.COLD);
+        w.creatures().get(0).x = 1e6;
+        Heater heater = w.add(new Heater(w.player.x + 64, w.player.y));
+        tick(w, 1);
+
+        ColdEffect effect = new ColdEffect();
+        Player p = w.player;
+        double initialCold = 0.8;
+        p.cold = initialCold;
+        p.x = heater.x;
+        p.y = heater.y + 4;
+        effect.update(p, w, 1);
+        double brightCold = p.cold;
+
+        p.cold = initialCold;
+        p.x = heater.x - 30;
+        effect.update(p, w, 1);
+        double dimCold = p.cold;
+
+        check(brightCold < dimCold && dimCold < initialCold,
+                "brighter warm spot should restore cold faster: " + brightCold + " vs " + dimCold);
+
+        p.cold = initialCold;
+        p.x = heater.x - 58;
+        p.y = heater.y;
+        effect.update(p, w, 1);
+        check(p.cold < initialCold, "even a dim warm spot should restore cold");
+        check(p.cold > dimCold, "a dim warm spot should restore cold more slowly: " + p.cold + " vs " + dimCold);
+    }
+
+    private static void lightRamp() {
+        World w = room(services(), 600);
+        Heater heater = w.add(new Heater(w.player.x + 64, w.player.y));
+        tick(w, 1);
+        double max = w.visibilityAt(heater.x, heater.y - 4, false);
+        double mid = w.visibilityAt(heater.x - 32, heater.y - 4, false);
+        double edge = w.visibilityAt(heater.x - 63, heater.y - 4, false);
+        check(max == 1.0, "nearby source should reach maximum brightness: " + max);
+        check(mid > edge && mid < 1.0, "brightness should ramp toward the source: " + mid + " / " + edge);
+        check(edge > 0.0, "point inside the source rim should have some brightness: " + edge);
     }
 
     private static void finaleLeverMechanics() {

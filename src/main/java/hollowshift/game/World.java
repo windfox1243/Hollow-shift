@@ -236,14 +236,21 @@ public final class World {
     /** How exposed a point is (0 dark .. 1 fully lit), optionally counting the player's lantern. */
     public double visibilityAt(double x, double y, boolean includeLantern) {
         double best = 0;
-        // like the original: brightest light at the point, linear falloff to its rim
+        // Near a source, exposure rises quickly and stays at maximum in the inner 30% radius.
+        // It then falls smoothly to zero at the outer rim.
         for (LightSource l : lights) {
             if (!includeLantern && l == player) continue;
             double r = l.lightRadius();
             if (r <= 0) continue;
             double d = Math.hypot(l.lightX() - x, l.lightY() - y);
             if (d >= r) continue;
-            best = Math.max(best, l.lightIntensity() * (1 - d / r));
+            double level;
+            if (d <= r * 0.30) {
+                level = 1;
+            } else {
+                level = (1 - d / r) / 0.70;
+            }
+            best = Math.max(best, level);
         }
         return Math.min(1, best);
     }
